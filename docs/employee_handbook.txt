@@ -1,0 +1,151 @@
+Scraper — Employee Handbook
+=====================================
+Version 2.0 | Effective January 1, 2025
+
+─────────────────────────────────────
+SECTION 1 — WELCOME & COMPANY MISSION
+─────────────────────────────────────
+Welcome to Scraper. Our mission is to deliver innovative technology
+solutions that empower our clients and enrich the communities we serve. Every
+team member is a valued contributor to that goal.
+
+─────────────────────────────────────
+SECTION 2 — ONBOARDING
+─────────────────────────────────────
+2.1 First Day
+Your hiring manager will meet you at the main reception at 9:00 AM on your
+start date. You will receive your laptop, access badge, and an IT welcome kit.
+Please bring a government-issued photo ID for I-9 verification.
+
+2.2 Probationary Period
+All new hires undergo a 90-day probationary period. During this time you will
+complete mandatory compliance training and schedule weekly 1-on-1 check-ins
+with your manager.
+
+2.3 Buddy Program
+Each new hire is paired with an experienced employee (a "buddy") for the first
+60 days to help navigate processes and culture.
+
+─────────────────────────────────────
+SECTION 3 — WORKING HOURS & REMOTE WORK
+─────────────────────────────────────
+3.1 Core Hours
+Standard business hours are 9:00 AM – 6:00 PM in your local time zone,
+Monday through Friday. Employees are expected to be reachable during core
+hours (10:00 AM – 4:00 PM).
+
+3.2 Remote Work Policy
+Employees may work remotely up to three days per week with manager approval.
+Fully remote positions are available for roles specifically designated as such
+in the job offer letter. Remote employees must maintain a secure, distraction-
+free work environment and use a company-approved VPN at all times.
+
+3.3 International Travel
+Employees wishing to work remotely from abroad for more than 14 consecutive
+days must obtain written approval from HR and their department head at least
+30 days in advance.
+
+─────────────────────────────────────
+SECTION 4 — PAID TIME OFF (PTO) POLICY
+─────────────────────────────────────
+4.1 Accrual
+Full-time employees accrue PTO at the following rates:
+  • Year 1      : 15 days per year (1.25 days/month)
+  • Years 2–4   : 18 days per year (1.5 days/month)
+  • Year 5+     : 22 days per year (~1.83 days/month)
+
+Part-time employees (≥20 hours/week) accrue PTO at 50% of the above rates.
+
+4.2 Requesting PTO
+Submit all PTO requests through the HR self-service portal at least 5 business
+days in advance for absences of 1–2 days, and at least 10 business days for
+absences of 3 or more consecutive days. Emergency sick leave may be submitted
+on the same day via the portal or by notifying your manager directly.
+
+4.3 Carry-over
+Employees may carry over a maximum of 10 unused PTO days into the next
+calendar year. Any accrued days above this limit are forfeited on December 31.
+
+4.4 PTO Payout
+Upon separation from the company, accrued and unused PTO will be paid out in
+the final paycheck in accordance with applicable state law.
+
+─────────────────────────────────────
+SECTION 5 — PUBLIC HOLIDAYS
+─────────────────────────────────────
+Scraper observes 11 paid company holidays per year including New Year's Day,
+Martin Luther King Jr. Day, Memorial Day, Independence Day, Labor Day,
+Thanksgiving Day, the day after Thanksgiving, and Christmas Day. Up to 3
+floating holidays may be used at the employee's discretion with manager approval.
+
+─────────────────────────────────────
+SECTION 6 — BENEFITS
+─────────────────────────────────────
+6.1 Health Insurance
+Medical, dental, and vision coverage begins on the first day of the month
+following your start date. Scraper covers 80% of the premium for the employee
+and 60% for eligible dependents. Enrollment changes may be made during the
+annual open enrollment period (November 1–30) or within 30 days of a
+qualifying life event.
+
+6.2 Retirement Plan (401k)
+Scraper offers a 401(k) plan through Fidelity. The company matches 100% of your
+contributions up to 4% of your annual salary. Vesting is immediate on employer
+contributions starting from day one.
+
+6.3 Mental Health & Wellness
+Employees have access to the Employee Assistance Program (EAP) which includes
+8 free counselling sessions per year, a wellness stipend of $600 annually for
+gym memberships or wellness apps, and telemedicine services at no extra cost.
+
+6.4 Professional Development
+Each employee receives an annual Learning & Development budget of $1,500 for
+courses, conferences, books, and certifications. Requests must be submitted
+through the HR portal and approved by the department head.
+
+─────────────────────────────────────
+SECTION 7 — CODE OF CONDUCT
+─────────────────────────────────────
+7.1 Respect & Inclusion
+Scraper is committed to an inclusive workplace free from discrimination or
+harassment on the basis of race, gender, age, sexual orientation, disability,
+religion, or any other legally protected characteristic. All employees are
+expected to treat colleagues, clients, and partners with dignity and respect.
+
+7.2 Conflicts of Interest
+Employees must disclose any personal, financial, or familial interest that
+could conflict with the company's interests to your manager and HR. Failure to
+disclose constitutes a breach of ethics policy.
+
+7.3 Confidentiality
+All employees sign a Non-Disclosure Agreement (NDA) as part of onboarding.
+Proprietary company information, client data, and trade secrets must not be
+shared externally without written authorization from the Legal department.
+
+7.4 Acceptable Use of Technology
+Company systems, devices, and networks must be used primarily for business
+purposes. Personal use is permitted in moderation but must not involve illegal
+activity, downloading unlicensed software, or accessing inappropriate content.
+
+─────────────────────────────────────
+SECTION 8 — PERFORMANCE REVIEWS
+─────────────────────────────────────
+Scraper conducts formal performance reviews twice per year: mid-year (June) and
+year-end (December). Reviews are completed in Lattice and involve both manager
+and self-assessment. Compensation adjustments, promotions, and performance
+improvement plans (PIPs) are outcomes of the year-end cycle.
+
+─────────────────────────────────────
+SECTION 9 — DISCIPLINARY PROCESS
+─────────────────────────────────────
+Minor violations typically follow a three-step process: verbal warning, written
+warning, and finally a performance improvement plan. Serious violations —
+including harassment, data breaches, or workplace violence — may result in
+immediate termination without prior warning.
+
+─────────────────────────────────────
+SECTION 10 — CONTACT
+─────────────────────────────────────
+HR Helpdesk  : hr@scraper.example.com | ext. 1001
+IT Support   : it@scraper.example.com | ext. 2001
+Legal/Ethics : ethics@scraper.example.com

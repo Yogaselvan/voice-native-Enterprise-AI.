@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scraper Voice Assistant</title>
+  <meta name="description" content="Real-time Voice-to-Voice RAG assistant powered by Deepgram, ElevenLabs, and LangChain." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0d14;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --primary: #6c63ff;
+      --primary-glow: rgba(108,99,255,0.35);
+      --success: #3ecf8e;
+      --warning: #f5a623;
+      --danger: #ff5c5c;
+      --text: #e8eaf0;
+      --text-muted: #8b90a0;
+      --radius: 16px;
+    }
+
+    html, body { height: 100%; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(108,99,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 90%, rgba(62,207,142,0.12) 0%, transparent 55%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .app {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 24px; gap: 28px;
+    }
+
+    header { text-align: center; }
+    .logo { font-size: 13px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; background: linear-gradient(135deg, #fff 30%, #a89cff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
+    .subtitle { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+
+    .card {
+      width: 100%; max-width: 520px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      padding: 32px 28px; display: flex; flex-direction: column; align-items: center; gap: 24px;
+    }
+
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 12px; font-weight: 600; letter-spacing: .05em;
+      border: 1px solid transparent; transition: .25s;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; transition: background .25s; }
+
+    .status-badge.disconnected { background: rgba(255,92,92,.12); color: var(--danger); border-color: rgba(255,92,92,.25); }
+    .status-badge.disconnected .status-dot { background: var(--danger); }
+    .status-badge.connecting { background: rgba(245,166,35,.12); color: var(--warning); border-color: rgba(245,166,35,.25); }
+    .status-badge.connecting .status-dot { background: var(--warning); animation: blink .8s infinite; }
+    .status-badge.listening { background: rgba(108,99,255,.15); color: #a89cff; border-color: rgba(108,99,255,.35); }
+    .status-badge.listening .status-dot { background: var(--primary); animation: blink .6s infinite; }
+    .status-badge.speaking { background: rgba(62,207,142,.12); color: var(--success); border-color: rgba(62,207,142,.25); }
+    .status-badge.speaking .status-dot { background: var(--success); animation: blink .4s infinite; }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    .orb-wrapper { position: relative; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; }
+    .orb-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(108,99,255,.3); animation: spin 8s linear infinite; }
+    .orb-ring::before { content:''; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .orb {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(170,163,255,.35), rgba(108,99,255,.2) 50%, rgba(20,18,50,.9));
+      border: 1.5px solid rgba(108,99,255,.4);
+      box-shadow: 0 0 30px var(--primary-glow), inset 0 0 20px rgba(108,99,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: box-shadow .25s, transform .25s; cursor: pointer;
+    }
+    .orb:hover { transform: scale(1.04); }
+    .orb.listening { box-shadow: 0 0 50px var(--primary-glow), 0 0 100px rgba(108,99,255,.2), inset 0 0 30px rgba(108,99,255,.2); animation: pulse-orb 1.8s ease-in-out infinite; }
+    .orb.speaking { box-shadow: 0 0 60px rgba(62,207,142,.4), 0 0 100px rgba(62,207,142,.2), inset 0 0 30px rgba(62,207,142,.15); animation: pulse-speak 1.2s ease-in-out infinite; }
+    @keyframes pulse-orb { 0%,100%{box-shadow:0 0 50px var(--primary-glow),0 0 100px rgba(108,99,255,.2),inset 0 0 30px rgba(108,99,255,.2)} 50%{box-shadow:0 0 80px rgba(108,99,255,.6),0 0 140px rgba(108,99,255,.3),inset 0 0 40px rgba(108,99,255,.3)} }
+    @keyframes pulse-speak { 0%,100%{box-shadow:0 0 60px rgba(62,207,142,.4),0 0 100px rgba(62,207,142,.2),inset 0 0 30px rgba(62,207,142,.15)} 50%{box-shadow:0 0 90px rgba(62,207,142,.6),0 0 150px rgba(62,207,142,.3),inset 0 0 50px rgba(62,207,142,.25)} }
+    .orb-icon { font-size: 2.2rem; user-select: none; pointer-events: none; }
+
+    .waveform { display: flex; align-items: center; gap: 4px; height: 36px; opacity: 0; transition: opacity .25s; }
+    .waveform.visible { opacity: 1; }
+    .bar { width: 4px; border-radius: 4px; background: linear-gradient(to top, var(--primary), #a89cff); height: 6px; }
+    .waveform.active .bar { animation: wave 1s ease-in-out infinite; }
+    .bar:nth-child(1){animation-delay:0s} .bar:nth-child(2){animation-delay:.1s} .bar:nth-child(3){animation-delay:.2s}
+    .bar:nth-child(4){animation-delay:.3s} .bar:nth-child(5){animation-delay:.15s} .bar:nth-child(6){animation-delay:.05s} .bar:nth-child(7){animation-delay:.25s}
+    @keyframes wave { 0%,100%{height:6px} 50%{height:30px} }
+
+    .btn-main {
+      width: 100%; max-width: 280px; padding: 14px 24px;
+      border-radius: 100px; border: none; font-family: inherit;
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: .2s;
+    }
+    .btn-main.start { background: linear-gradient(135deg,#6c63ff,#8b5cff); color: #fff; box-shadow: 0 4px 24px rgba(108,99,255,.45); }
+    .btn-main.start:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,99,255,.6); }
+    .btn-main.stop { background: rgba(255,92,92,.15); color: var(--danger); border: 1px solid rgba(255,92,92,.35); }
+    .btn-main.stop:hover { background: rgba(255,92,92,.25); }
+    .btn-main:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+
+    .transcript-panel {
+      width: 100%; background: rgba(0,0,0,.25); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      min-height: 80px; max-height: 200px; overflow-y: auto;
+      font-size: 13.5px; line-height: 1.6; color: var(--text-muted); scroll-behavior: smooth;
+    }
+    .transcript-panel::-webkit-scrollbar { width: 4px; }
+    .transcript-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 4px; }
+
+    .transcript-entry { margin-bottom: 10px; }
+    .transcript-entry:last-child { margin-bottom: 0; }
+    .transcript-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 3px; }
+    .you .transcript-label { color: #a89cff; }
+    .bot .transcript-label { color: var(--success); }
+    .transcript-text { color: var(--text); }
+    .placeholder-text { text-align: center; color: var(--text-muted); font-size: 13px; opacity: .6; padding: 10px 0; }
+
+    footer { font-size: 11px; color: var(--text-muted); opacity: .5; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">Scraper</div>
+    <h1>Voice HR Assistant</h1>
+    <p class="subtitle">Ask anything about policies, benefits, or onboarding</p>
+  </header>
+
+  <div class="card">
+    <div id="statusBadge" class="status-badge disconnected">
+      <span class="status-dot"></span>
+      <span id="statusLabel">Disconnected</span>
+    </div>
+
+    <div class="orb-wrapper">
+      <div class="orb-ring"></div>
+      <div class="orb" id="orb"><span class="orb-icon">🎙️</span></div>
+    </div>
+
+    <div class="waveform" id="waveform">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <button class="btn-main start" id="mainBtn" onclick="toggleSession()">Start Listening</button>
+
+    <div class="transcript-panel" id="transcriptPanel">
+      <p class="placeholder-text" id="placeholder">Your conversation will appear here…</p>
+    </div>
+  </div>
+
+  <footer>Powered by Pipecat · Deepgram · ElevenLabs · LangChain</footer>
+</div>
+
+<script>
+  // ── State ───────────────────────────────────────────────────────────────────
+  let ws = null;
+  let mediaStream = null;
+  let audioCtx = null;
+  let scriptProc = null;
+  let isActive = false;
+
+  // MP3 audio playback via MediaSource
+  let mediaSource = null;
+  let sourceBuffer = null;
+  let audioElement = null;
+  let audioQueue = [];
+  let sbReady = false;
+
+  const SAMPLE_RATE = 16000;
+  const WS_URL = `ws://${location.host}/ws`;
+
+  // ── DOM refs ──────────────────────────────────────────────────────────────
+  const statusBadge = document.getElementById('statusBadge');
+  const statusLabel = document.getElementById('statusLabel');
+  const mainBtn     = document.getElementById('mainBtn');
+  const orb         = document.getElementById('orb');
+  const waveform    = document.getElementById('waveform');
+  const panel       = document.getElementById('transcriptPanel');
+  const placeholder = document.getElementById('placeholder');
+
+  // ── UI helpers ─────────────────────────────────────────────────────────────
+  function setStatus(state, label) {
+    statusBadge.className = `status-badge ${state}`;
+    statusLabel.textContent = label;
+  }
+
+  function setMode(mode) {
+    // mode: 'listening' | 'speaking' | 'idle' | 'off'
+    orb.className = 'orb' + (mode !== 'off' && mode !== 'idle' ? ` ${mode}` : '');
+    if (mode === 'listening') {
+      waveform.className = 'waveform visible active';
+      setStatus('listening', 'Listening…');
+    } else if (mode === 'speaking') {
+      waveform.className = 'waveform visible';
+      setStatus('speaking', 'Speaking…');
+    } else if (mode === 'idle') {
+      waveform.className = 'waveform';
+      setStatus('listening', 'Ready');
+    } else {
+      waveform.className = 'waveform';
+      setStatus('disconnected', 'Disconnected');
+      mainBtn.textContent = 'Start Listening';
+      mainBtn.className = 'btn-main start';
+    }
+  }
+
+  function addTranscript(role, text) {
+    placeholder?.remove();
+    const entry = document.createElement('div');
+    entry.className = `transcript-entry ${role}`;
+    entry.innerHTML = `<div class="transcript-label">${role === 'you' ? 'You' : 'Assistant'}</div><div class="transcript-text">${esc(text)}</div>`;
+    panel.appendChild(entry);
+    panel.scrollTop = panel.scrollHeight;
+  }
+
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // ── MP3 audio playback ─────────────────────────────────────────────────────
+  function initAudioPlayback() {
+    audioElement = new Audio();
+    mediaSource = new MediaSource();
+    audioElement.src = URL.createObjectURL(mediaSource);
+
+    mediaSource.addEventListener('sourceopen', () => {
+      try {
+        sourceBuffer = mediaSource.addSourceBuffer('audio/mpeg');
+        sourceBuffer.mode = 'sequence';
+        sbReady = true;
+        flushQueue();
+        sourceBuffer.addEventListener('updateend', flushQueue);
+      } catch (e) {
+        console.warn('MediaSource audio/mpeg not supported, falling back');
+        sbReady = false;
+      }
+    });
+
+    audioElement.play().catch(() => {});
+  }
+
+  function flushQueue() {
+    if (!sourceBuffer || sourceBuffer.updating || audioQueue.length === 0) return;
+    const chunk = audioQueue.shift();
+    sourceBuffer.appendBuffer(chunk);
+  }
+
+  function resetAudioPlayback() {
+    // Called on tts_start — re-init source buffer for new utterance
+    audioQueue = [];
+    if (sourceBuffer && !sourceBuffer.updating && mediaSource.readyState === 'open') {
+      try { sourceBuffer.abort(); } catch(e) {}
+    }
+    sbReady = true;
+  }
+
+  function receiveAudioChunk(arrayBuffer) {
+    if (!sbReady) { audioQueue.push(arrayBuffer); return; }
+    audioQueue.push(arrayBuffer);
+    flushQueue();
+    if (audioElement.paused) audioElement.play().catch(() => {});
+  }
+
+  // ── Mic capture ────────────────────────────────────────────────────────────
+  async function startMic() {
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      audio: { sampleRate: SAMPLE_RATE, channelCount: 1, echoCancellation: true, noiseSuppression: true }
+    });
+    audioCtx = new AudioContext({ sampleRate: SAMPLE_RATE });
+    const source = audioCtx.createMediaStreamSource(mediaStream);
+    scriptProc = audioCtx.createScriptProcessor(4096, 1, 1);
+
+    scriptProc.onaudioprocess = (evt) => {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      const f32 = evt.inputBuffer.getChannelData(0);
+      const i16 = new Int16Array(f32.length);
+      for (let i = 0; i < f32.length; i++) i16[i] = Math.max(-32768, Math.min(32767, f32[i] * 32768));
+      ws.send(i16.buffer);
+    };
+
+    source.connect(scriptProc);
+    scriptProc.connect(audioCtx.destination);
+  }
+
+  function stopMic() {
+    scriptProc?.disconnect(); scriptProc = null;
+    audioCtx?.close(); audioCtx = null;
+    mediaStream?.getTracks().forEach(t => t.stop()); mediaStream = null;
+  }
+
+  // ── WebSocket ──────────────────────────────────────────────────────────────
+  function connect() {
+    setStatus('connecting', 'Connecting…');
+    ws = new WebSocket(WS_URL);
+    ws.binaryType = 'arraybuffer';
+
+    ws.onopen = async () => {
+      initAudioPlayback();
+      try {
+        await startMic();
+        isActive = true;
+        mainBtn.textContent = 'Stop Session';
+        mainBtn.className = 'btn-main stop';
+        setMode('listening');
+      } catch (err) {
+        addTranscript('bot', '⚠️ Microphone access denied. Please allow mic permission and try again.');
+        disconnect();
+      }
+    };
+
+    ws.onmessage = (evt) => {
+      if (evt.data instanceof ArrayBuffer) {
+        // Binary = MP3 audio from ElevenLabs
+        receiveAudioChunk(evt.data);
+      } else {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.type === 'transcript')  { addTranscript('you', msg.text); setMode('idle'); }
+          if (msg.type === 'response')    { addTranscript('bot', msg.text); }
+          if (msg.type === 'tts_start')   { resetAudioPlayback(); setMode('speaking'); }
+          if (msg.type === 'tts_end')     { setMode('listening'); }
+          if (msg.type === 'error')       { addTranscript('bot', `⚠️ ${msg.message}`); }
+        } catch {
+          if (evt.data.trim()) addTranscript('bot', evt.data);
+        }
+      }
+    };
+
+    ws.onerror = () => setStatus('disconnected', 'Connection error');
+    ws.onclose = () => disconnect();
+  }
+
+  function disconnect() {
+    stopMic();
+    if (ws && ws.readyState <= WebSocket.OPEN) ws.close();
+    ws = null; isActive = false;
+    setMode('off');
+    audioElement?.pause();
+    audioQueue = []; sbReady = false;
+  }
+
+  function toggleSession() {
+    if (isActive) disconnect();
+    else connect();
+  }
+
+  // Space bar shortcut
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); toggleSession(); }
+  });
+</script>
+</body>
+</html>

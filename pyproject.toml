@@ -1,0 +1,2 @@
+[tool.watchfiles]
+ignore_paths = [".venv", "__pycache__", "*.pyc", "docs", ".env", ".env.template"]
